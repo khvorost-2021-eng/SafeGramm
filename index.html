@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeGramm</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+</head>
+<body>
+    <!-- ЭКРАН ВХОДА -->
+    <div class="login-container" id="loginScreen">
+        <div class="login-card">
+            <h2>💬 Вход в мессенджер</h2>
+            <input type="text" id="usernameInput" placeholder="Введите ваше имя" maxlength="20" autofocus>
+            <input type="text" id="roomInput" placeholder="Название комнаты" value="общая" maxlength="30">
+            <button id="joinBtn">Войти в чат</button>
+            <p class="login-hint">Имя будет видно всем участникам</p>
+        </div>
+    </div>
+
+    <!-- ЭКРАН ЧАТА (изначально скрыт) -->
+    <div class="chat-container" id="chatScreen" style="display: none;">
+        <div class="chat-header">
+            <div class="user-info">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="usernameDisplay"></span>
+                <span class="room-badge">🏠 <span id="roomDisplay"></span></span>
+            </div>
+            <div class="header-actions">
+                <span class="online-counter"><span id="onlineCount">0</span> онлайн</span>
+                <button id="logoutBtn" class="logout-btn">🚪 Выйти</button>
+            </div>
+        </div>
+        
+        <div class="chat-messages" id="messages">
+            <div class="empty-message">Сообщения появятся здесь</div>
+        </div>
+        
+        <div class="chat-input">
+            <input type="text" id="messageInput" placeholder="Введите сообщение..." disabled>
+            <button id="sendBtn" disabled>📤</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
